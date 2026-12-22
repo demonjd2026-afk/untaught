@@ -135,7 +135,7 @@ export function LiveConsole({ code }: { code: string }) {
 
           <details className="demo" open={real.length < 2}>
             <summary>Trying this alone?</summary>
-            <p>Add simulated classmates and jump to the verdict. They are labelled as simulated everywhere.</p>
+            <p>Add simulated classmates and jump to the verdict. They are labelled as simulated everywhere. Luck can hide a real gain, so “not proven” sometimes appears.</p>
             <div className="acts">
               <button className="plain" disabled={busy} onClick={() => void act({ type: "fill", teaching: true })}>Lessons add 25 points</button>
               <button className="plain" disabled={busy} onClick={() => void act({ type: "fill", teaching: false })}>Lessons add nothing</button>
