@@ -11,12 +11,14 @@ const T = {
     wait: "Wait for your teacher to open the next quiz. This page updates by itself.", sent: "Answers sent", sentText: "Your teacher can see that you have finished. Keep this page for the next quiz.",
     done: "That was the last quiz", doneText: "Thank you. Your teacher will share your report.", of: "of", next: "Next", send: "Send my answers", skip: "I haven’t learned this",
     back: "Back", answer: "Your answer", note: "Some questions are about things you have not been taught yet. That is fine.", sending: "Sending…", clear: "Delete last digit",
+    gone: "This class is closed", goneText: "Your teacher deleted it, or it is more than 60 days old.",
   },
   vi: {
     join: "Vào lớp", name: "Biệt danh của em", nameHint: "Dùng biệt danh mà giáo viên nhận ra.", go: "Vào lớp", hi: "Em đã vào lớp",
     wait: "Chờ giáo viên mở bài tiếp theo. Trang này tự cập nhật.", sent: "Đã gửi bài", sentText: "Giáo viên đã thấy em làm xong. Giữ trang này cho bài tiếp theo.",
     done: "Đó là bài cuối cùng", doneText: "Cảm ơn em. Giáo viên sẽ gửi báo cáo của em.", of: "trên", next: "Tiếp", send: "Gửi bài", skip: "Em chưa học phần này",
     back: "Quay lại", answer: "Câu trả lời", note: "Có câu hỏi về phần em chưa được học. Không sao cả.", sending: "Đang gửi…", clear: "Xoá chữ số cuối",
+    gone: "Lớp học này đã đóng", goneText: "Giáo viên đã xoá lớp, hoặc lớp đã quá 60 ngày.",
   },
 } as const;
 
@@ -27,7 +29,7 @@ export function StudentRoom({ code }: { code: string }) {
     setToken(keep.get(studentKey(code)));
     if (keep.get("untaught.lang") === "vi" || (!keep.get("untaught.lang") && navigator.language.startsWith("vi"))) setLang("vi");
   }, [code]);
-  const { view, error, load } = useLive<StudentView>(`/api/live/${code}/quiz`, token, 4000);
+  const { view, error, gone, load } = useLive<StudentView>(`/api/live/${code}/quiz`, token, 4000);
   const t = T[lang];
   const swap = () => {
     const next = lang === "en" ? "vi" : "en";
@@ -43,6 +45,8 @@ export function StudentRoom({ code }: { code: string }) {
       </div>
       {token === "" ? (
         <JoinForm code={code} t={t} onJoin={(tok) => { keep.set(studentKey(code), tok); setToken(tok); }} />
+      ) : gone ? (
+        <Message title={t.gone} text={t.goneText} />
       ) : !view ? (
         error ? <Message title={error} text="" /> : <Message title="…" text="" />
       ) : view.items ? (

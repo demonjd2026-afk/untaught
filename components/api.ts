@@ -1,6 +1,12 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+class Failed extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
+
 export async function call<T>(path: string, token: string, send?: object): Promise<T> {
   let res: Response;
   try {
@@ -13,7 +19,7 @@ export async function call<T>(path: string, token: string, send?: object): Promi
     throw new Error("No connection. Check the internet and try again.");
   }
   const data = (await res.json().catch(() => null)) as (T & { error?: string }) | null;
-  if (!res.ok || !data) throw new Error(data?.error ?? "The server did not answer. Try again.");
+  if (!res.ok || !data) throw new Failed(data?.error ?? "The server did not answer. Try again.", res.status);
   return data;
 }
 
@@ -21,6 +27,7 @@ export async function call<T>(path: string, token: string, send?: object): Promi
 export function useLive<T>(path: string, token: string | null, every: number) {
   const [view, setView] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [gone, setGone] = useState(false);
   const turn = useRef(0);
   const load = useCallback(async () => {
     if (!token) return;
@@ -30,9 +37,12 @@ export function useLive<T>(path: string, token: string | null, every: number) {
       if (mine === turn.current) {
         setView(next);
         setError(null);
+        setGone(false);
       }
     } catch (e) {
-      if (mine === turn.current) setError(e instanceof Error ? e.message : "The server did not answer.");
+      if (mine !== turn.current) return;
+      setError(e instanceof Error ? e.message : "The server did not answer.");
+      setGone(e instanceof Failed && e.status === 404);
     }
   }, [path, token]);
   useEffect(() => {
@@ -40,7 +50,7 @@ export function useLive<T>(path: string, token: string | null, every: number) {
     const t = setInterval(() => document.visibilityState === "visible" && void load(), every);
     return () => clearInterval(t);
   }, [load, every]);
-  return { view, error, load };
+  return { view, error, gone, load };
 }
 
 export const keep = {
