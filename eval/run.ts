@@ -1,0 +1,65 @@
+/**
+ * Measures the engine on simulated classes. Run with `npm run eval`.
+ * Everything here is simulated: it shows how the method behaves, not how any real centre performs.
+ */
+import { writeFileSync } from "node:fs";
+import { drawOrder, orderSet, type Needs } from "../engine/order";
+import { quizTimes } from "../engine/plan";
+import { rngFromSeed } from "../engine/rng";
+import { beforeAfter, simulate, TYPICAL, type World } from "../engine/simulate";
+import { judge } from "../engine/verdict";
+
+const FREE: Needs = Array.from({ length: 8 }, () => []);
+/** The sample maths plan: two skills wait for an earlier one. */
+const LINKED: Needs = [[], [], [1], [], [], [], [5], []];
+
+function run(name: string, runs: number, world: Partial<World>, needs: Needs = FREE) {
+  const rng = rngFromSeed(`eval:${name}`);
+  const set = orderSet(needs, rng);
+  const w = { ...TYPICAL, ...world };
+  const plan = { lessonsBefore: quizTimes(needs.length), itemsPerSkill: 3 };
+  const n = { worked: 0, "no-real-gain": 0, "not-proven": 0 };
+  let covered = 0;
+  let naive = 0;
+  let gain = 0;
+  for (let i = 0; i < runs; i++) {
+    const study = simulate(w, { ...plan, order: drawOrder(needs, rng) }, rng);
+    const v = judge(study, set);
+    n[v.kind]++;
+    if (v.low <= w.teaching && w.teaching <= v.high) covered++;
+    const b = beforeAfter(study);
+    if (b.claimsSuccess) naive++;
+    gain += b.gain;
+  }
+  const pct = (x: number) => Math.round((1000 * x) / runs) / 10;
+  const row = {
+    name,
+    runs,
+    students: w.students,
+    teaching: w.teaching,
+    worked: pct(n.worked),
+    noRealGain: pct(n["no-real-gain"]),
+    notProven: pct(n["not-proven"]),
+    rangeHoldsTruth: pct(covered),
+    beforeAfterClaims: pct(naive),
+    beforeAfterGain: Math.round((10 * gain) / runs) / 10,
+  };
+  console.log(row);
+  return row;
+}
+
+const start = Date.now();
+const nothing = [
+  run("teaches nothing, 20 students", 4000, { teaching: 0 }),
+  run("teaches nothing, 10 students", 4000, { teaching: 0, students: 10 }),
+  run("teaches nothing, linked skills", 4000, { teaching: 0 }, LINKED),
+  run("teaches nothing, busy school", 4000, { teaching: 0, schoolChance: 0.8, schoolGain: 35 }),
+];
+const power = [10, 20, 30].flatMap((students) =>
+  [10, 15, 20, 25].map((teaching) => run(`${teaching} points, ${students} students`, 1000, { teaching, students })),
+);
+writeFileSync(
+  new URL("./results.json", import.meta.url),
+  JSON.stringify({ simulated: true, nothing, power }, null, 2) + "\n",
+);
+console.log(`done in ${Math.round((Date.now() - start) / 1000)}s`);

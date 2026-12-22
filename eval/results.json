@@ -1,0 +1,199 @@
+{
+  "simulated": true,
+  "nothing": [
+    {
+      "name": "teaches nothing, 20 students",
+      "runs": 4000,
+      "students": 20,
+      "teaching": 0,
+      "worked": 2.8,
+      "noRealGain": 35.8,
+      "notProven": 61.5,
+      "rangeHoldsTruth": 94.6,
+      "beforeAfterClaims": 99.7,
+      "beforeAfterGain": 18.7
+    },
+    {
+      "name": "teaches nothing, 10 students",
+      "runs": 4000,
+      "students": 10,
+      "teaching": 0,
+      "worked": 2.4,
+      "noRealGain": 23.6,
+      "notProven": 74,
+      "rangeHoldsTruth": 94.9,
+      "beforeAfterClaims": 95.4,
+      "beforeAfterGain": 18.8
+    },
+    {
+      "name": "teaches nothing, linked skills",
+      "runs": 4000,
+      "students": 20,
+      "teaching": 0,
+      "worked": 1.9,
+      "noRealGain": 31,
+      "notProven": 67.2,
+      "rangeHoldsTruth": 95.7,
+      "beforeAfterClaims": 99.8,
+      "beforeAfterGain": 18.6
+    },
+    {
+      "name": "teaches nothing, busy school",
+      "runs": 4000,
+      "students": 20,
+      "teaching": 0,
+      "worked": 2.4,
+      "noRealGain": 16.4,
+      "notProven": 81.2,
+      "rangeHoldsTruth": 95.6,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 37.8
+    }
+  ],
+  "power": [
+    {
+      "name": "10 points, 10 students",
+      "runs": 1000,
+      "students": 10,
+      "teaching": 10,
+      "worked": 21.9,
+      "noRealGain": 2.6,
+      "notProven": 75.5,
+      "rangeHoldsTruth": 94.5,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 28.2
+    },
+    {
+      "name": "15 points, 10 students",
+      "runs": 1000,
+      "students": 10,
+      "teaching": 15,
+      "worked": 45.7,
+      "noRealGain": 1.3,
+      "notProven": 53,
+      "rangeHoldsTruth": 94.2,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 32.8
+    },
+    {
+      "name": "20 points, 10 students",
+      "runs": 1000,
+      "students": 10,
+      "teaching": 20,
+      "worked": 65.5,
+      "noRealGain": 0.1,
+      "notProven": 34.4,
+      "rangeHoldsTruth": 94.9,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 37.3
+    },
+    {
+      "name": "25 points, 10 students",
+      "runs": 1000,
+      "students": 10,
+      "teaching": 25,
+      "worked": 82.8,
+      "noRealGain": 0,
+      "notProven": 17.2,
+      "rangeHoldsTruth": 94.5,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 41.3
+    },
+    {
+      "name": "10 points, 20 students",
+      "runs": 1000,
+      "students": 20,
+      "teaching": 10,
+      "worked": 31.5,
+      "noRealGain": 3.4,
+      "notProven": 65.1,
+      "rangeHoldsTruth": 94,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 28.4
+    },
+    {
+      "name": "15 points, 20 students",
+      "runs": 1000,
+      "students": 20,
+      "teaching": 15,
+      "worked": 60,
+      "noRealGain": 0.3,
+      "notProven": 39.7,
+      "rangeHoldsTruth": 95.5,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 32.8
+    },
+    {
+      "name": "20 points, 20 students",
+      "runs": 1000,
+      "students": 20,
+      "teaching": 20,
+      "worked": 81.5,
+      "noRealGain": 0,
+      "notProven": 18.5,
+      "rangeHoldsTruth": 94.9,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 37.4
+    },
+    {
+      "name": "25 points, 20 students",
+      "runs": 1000,
+      "students": 20,
+      "teaching": 25,
+      "worked": 92.6,
+      "noRealGain": 0,
+      "notProven": 7.4,
+      "rangeHoldsTruth": 93.5,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 41.2
+    },
+    {
+      "name": "10 points, 30 students",
+      "runs": 1000,
+      "students": 30,
+      "teaching": 10,
+      "worked": 39.6,
+      "noRealGain": 2.4,
+      "notProven": 58,
+      "rangeHoldsTruth": 95.1,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 28
+    },
+    {
+      "name": "15 points, 30 students",
+      "runs": 1000,
+      "students": 30,
+      "teaching": 15,
+      "worked": 67.5,
+      "noRealGain": 0.4,
+      "notProven": 32.1,
+      "rangeHoldsTruth": 93.9,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 32.9
+    },
+    {
+      "name": "20 points, 30 students",
+      "runs": 1000,
+      "students": 30,
+      "teaching": 20,
+      "worked": 87.2,
+      "noRealGain": 0,
+      "notProven": 12.8,
+      "rangeHoldsTruth": 94.1,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 37.1
+    },
+    {
+      "name": "25 points, 30 students",
+      "runs": 1000,
+      "students": 30,
+      "teaching": 25,
+      "worked": 95.9,
+      "noRealGain": 0,
+      "notProven": 4.1,
+      "rangeHoldsTruth": 94.2,
+      "beforeAfterClaims": 100,
+      "beforeAfterGain": 41.1
+    }
+  ]
+}
