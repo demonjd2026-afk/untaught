@@ -5,12 +5,10 @@ import { orderSet } from "@/engine/order";
 import { fingerprint, makePlan, needsOf, readiness, type Plan, type Readiness, type Skill } from "@/engine/plan";
 import { rngFromSeed } from "@/engine/rng";
 import { simulate, TYPICAL } from "@/engine/simulate";
-import { describeStudent } from "@/engine/student";
-import { classAverage, gapByQuiz, judge, type Scores, type Study } from "@/engine/verdict";
+import { judge, type Scores, type Study } from "@/engine/verdict";
 import { parse, template } from "@/lib/csv";
 import { SAMPLE_SKILLS } from "@/lib/skills";
-import { explain, HEADLINE, range, STATE, summary, type Lang } from "@/lib/words";
-import { GapChart } from "./GapChart";
+import { ReportView, VerdictView } from "./Results";
 
 interface Saved {
   skills: Skill[];
@@ -63,7 +61,7 @@ export function Workspace() {
   return (
     <div className="work">
       <div className="work-head">
-        <h1>Run a class</h1>
+        <h1>Class simulator</h1>
         <button className="plain" onClick={() => { setS(FRESH); setStep(0); }}>Start again</button>
       </div>
       <ol className="steps">
@@ -79,8 +77,15 @@ export function Workspace() {
       {!loaded ? <p className="quiet">Opening your class…</p>
         : step === 0 ? <PlanStep s={s} setS={setS} next={() => setStep(1)} />
         : step === 1 && s.plan ? <ScoreStep s={s} plan={s.plan} setS={setS} next={() => setStep(2)} />
-        : step === 2 && study ? <VerdictStep s={s} study={study} next={() => setStep(3)} />
-        : study ? <ReportStep s={s} study={study} setS={setS} /> : null}
+        : step === 2 && study ? (
+          <VerdictView study={study} plan={s.plan!} note={s.data!.source === "simulated" ? "Simulated class." : null} next={() => setStep(3)} />
+        ) : study ? (
+          <ReportView
+            study={study} plan={s.plan!} names={s.data!.names} draws={s.draws} simulated={s.data!.source === "simulated"} approved={s.approved}
+            onApprove={(name, teacher) => setS((o) => ({ ...o, approved: { ...o.approved, [name]: teacher } }))}
+            onWithdraw={(name) => setS((o) => { const { [name]: _, ...rest } = o.approved; return { ...o, approved: rest }; })}
+          />
+        ) : null}
     </div>
   );
 }
@@ -227,99 +232,6 @@ function ScoreStep({ s, plan, setS, next }: { s: Saved; plan: Plan; setS: Set; n
         </div>
       </div>
       {s.data && <div className="acts"><button className="plain" onClick={next}>Keep the current scores</button></div>}
-    </section>
-  );
-}
-
-function useVerdict(study: Study, plan: Plan) {
-  return useMemo(() => judge(study, orderSet(needsOf(plan.skills), rngFromSeed(plan.seed))), [study, plan]);
-}
-
-function VerdictStep({ s, study, next }: { s: Saved; study: Study; next: () => void }) {
-  const v = useVerdict(study, s.plan!);
-  const last = study.lessonsBefore.length - 1;
-  return (
-    <section>
-      <div className="evidence">
-        <GapChart gaps={gapByQuiz(study)} title="Taught against not yet taught" />
-        <div className="finding">
-          <h2>{HEADLINE.en[v.kind]}</h2>
-          <p>{explain(v)}</p>
-          <dl>
-            <div><dt>95% range</dt><dd>{range(v)}</dd></div>
-            <div><dt>Orders with a gap this large</dt><dd>{(100 * v.p).toFixed(1)}% of {v.orders.toLocaleString("en")}{v.exact ? "" : ", from a sample"}</dd></div>
-            <div><dt>An ordinary report would say</dt><dd>{Math.round(classAverage(study, 0))} to {Math.round(classAverage(study, last))}</dd></div>
-          </dl>
-          {s.data?.source === "simulated" && <p className="quiet">Simulated class.</p>}
-          <button className="main" onClick={next}>Write the parent reports</button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ReportStep({ s, study, setS }: { s: Saved; study: Study; setS: Set }) {
-  const [who, setWho] = useState(0);
-  const [lang, setLang] = useState<Lang>("en");
-  const [teacher, setTeacher] = useState("");
-  const v = useVerdict(study, s.plan!);
-  const names = s.data!.names;
-  const name = names[who];
-  const reports = describeStudent(study, who);
-  const by = s.approved[name];
-  const vi = lang === "vi";
-  return (
-    <section className="reports">
-      <div className="picker noprint">
-        <label>Student
-          <select value={who} onChange={(e) => setWho(Number(e.target.value))}>
-            {names.map((n, i) => <option key={n} value={i}>{n}{s.approved[n] ? " (approved)" : ""}</option>)}
-          </select>
-        </label>
-        <label>Language
-          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
-            <option value="en">English</option><option value="vi">Tiếng Việt</option>
-          </select>
-        </label>
-      </div>
-      <article className="sheet" lang={lang}>
-        <h2>{name}</h2>
-        <p>{summary(reports, name, lang)}</p>
-        <table>
-          <thead><tr><th>{vi ? "Kỹ năng" : "Skill"}</th><th>{vi ? "Trước bài học" : "Before"}</th><th>{vi ? "Sau bài học" : "After"}</th><th>{vi ? "Kết quả" : "Result"}</th></tr></thead>
-          <tbody>
-            {reports.map((r) => (
-              <tr key={r.skill}>
-                <td>{s.plan!.skills[r.skill].name}</td>
-                <td>{r.before.right}/{r.before.asked}</td>
-                <td>{r.after.right}/{r.after.asked}</td>
-                <td className={r.state}>{STATE[lang][r.state]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <h3>{vi ? "Cả lớp" : "The whole class"}: {HEADLINE[lang][v.kind].toLowerCase()}</h3>
-        <p>{explain(v, lang)}</p>
-        <p className="quiet">
-          {vi ? "Kết luận này nói về cả lớp, không phải riêng một học sinh." : "This finding is about the class. It does not say what caused one child’s progress."}
-          {s.draws > 1 && (vi ? ` Thứ tự dạy đã được rút ${s.draws} lần.` : ` The teaching order was drawn ${s.draws} times.`)}
-          {s.data!.source === "simulated" && (vi ? " Dữ liệu mô phỏng." : " Simulated data.")}
-        </p>
-        <p className="sign">{by ? `${vi ? "Giáo viên duyệt" : "Approved by"} ${by}` : vi ? "Bản nháp, chưa được duyệt" : "Draft, not approved"}</p>
-      </article>
-      <div className="acts noprint">
-        {by ? (
-          <>
-            <button className="main" onClick={() => window.print()}>Print this report</button>
-            <button className="plain" onClick={() => setS((o) => { const { [name]: _, ...rest } = o.approved; return { ...o, approved: rest }; })}>Withdraw approval</button>
-          </>
-        ) : (
-          <form onSubmit={(e) => { e.preventDefault(); const t = teacher.trim(); if (t) setS((o) => ({ ...o, approved: { ...o.approved, [name]: t } })); }}>
-            <label>Teacher’s name<input value={teacher} maxLength={60} onChange={(e) => setTeacher(e.target.value)} /></label>
-            <button className="main" disabled={!teacher.trim()}>Approve this report</button>
-          </form>
-        )}
-      </div>
     </section>
   );
 }

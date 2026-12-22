@@ -163,7 +163,7 @@ export function Puzzle({ centres }: { centres: DemoCentre[] }) {
                 <p>{explain(shown.verdict)}</p>
                 <p className="quiet">95% range: {range(shown.verdict)}.</p>
                 <div className="acts">
-                  <Link href="/class" className="main">Run a class yourself</Link>
+                  <Link href="/live" className="main">Start a live class</Link>
                   <button className="plain" onClick={again}>Play again</button>
                 </div>
               </div>

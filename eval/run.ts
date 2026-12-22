@@ -13,11 +13,11 @@ const FREE: Needs = Array.from({ length: 8 }, () => []);
 /** The sample maths plan: two skills wait for an earlier one. */
 const LINKED: Needs = [[], [], [1], [], [], [], [5], []];
 
-function run(name: string, runs: number, world: Partial<World>, needs: Needs = FREE) {
+function run(name: string, runs: number, world: Partial<World>, needs: Needs = FREE, itemsPerSkill = 3) {
   const rng = rngFromSeed(`eval:${name}`);
   const set = orderSet(needs, rng);
   const w = { ...TYPICAL, ...world };
-  const plan = { lessonsBefore: quizTimes(needs.length), itemsPerSkill: 3 };
+  const plan = { lessonsBefore: quizTimes(needs.length), itemsPerSkill };
   const n = { worked: 0, "no-real-gain": 0, "not-proven": 0 };
   let covered = 0;
   let naive = 0;
@@ -58,8 +58,14 @@ const nothing = [
 const power = [10, 20, 30].flatMap((students) =>
   [10, 15, 20, 25].map((teaching) => run(`${teaching} points, ${students} students`, 1000, { teaching, students })),
 );
+/** The same linked plan the live class uses, with 1, 2 or 3 questions on each skill. */
+const live = [1, 2, 3].map((n) => ({
+  itemsPerSkill: n,
+  falseClaims: run(`live, ${n} per skill, teaches nothing`, 2000, { teaching: 0 }, LINKED, n).worked,
+  finds20: run(`live, ${n} per skill, 20 points`, 2000, { teaching: 20 }, LINKED, n).worked,
+}));
 writeFileSync(
   new URL("./results.json", import.meta.url),
-  JSON.stringify({ simulated: true, nothing, power }, null, 2) + "\n",
+  JSON.stringify({ simulated: true, nothing, power, live }, null, 2) + "\n",
 );
 console.log(`done in ${Math.round((Date.now() - start) / 1000)}s`);

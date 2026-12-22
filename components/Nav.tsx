@@ -4,15 +4,16 @@ import { usePathname } from "next/navigation";
 import { flipTheme } from "./theme";
 
 const PAGES = [
-  ["/", "The puzzle"],
-  ["/class", "Run a class"],
-  ["/method", "How it decides"],
+  ["/", "Puzzle"],
+  ["/live", "Live class"],
+  ["/class", "Simulator"],
+  ["/method", "Method"],
 ] as const;
 
 export function Nav() {
   const path = usePathname();
   return (
-    <header className="nav">
+    <header className={path.startsWith("/join/") ? "nav quiet-nav" : "nav"}>
       <Link href="/" className="brand" aria-label="Untaught, home">
         <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
           <rect x="1" y="1" width="32" height="32" rx="5" className="mark-box" />
@@ -23,7 +24,7 @@ export function Nav() {
       </Link>
       <nav aria-label="Main">
         {PAGES.map(([href, label]) => (
-          <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>
+          <Link key={href} href={href} aria-current={(href === "/" ? path === "/" : path.startsWith(href)) ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
       <button className="flip" onClick={flipTheme} aria-label="Switch between dark and light">

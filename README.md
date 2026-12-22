@@ -19,6 +19,8 @@ Untaught compares the skills a class has been taught with the skills it has not 
 5. A randomisation test gives one of three verdicts: worked, no useful gain, or not proven.
 6. A teacher approves each parent report, in English or Vietnamese.
 
+In a live class, students answer on their phones and parents can check when the order was locked.
+
 ## Measured results
 
 All figures come from **simulated classes** (`npm run eval`). They describe the method, not any real centre.
@@ -28,6 +30,8 @@ All figures come from **simulated classes** (`npm run eval`). They describe the 
 | Centre teaches nothing: called a success | 99.7% | 2.8% |
 | Lessons add 20 points: called a success | 100% | 81.5% |
 | Lessons add 10 points: called a success | 100% | 31.5% |
+
+A live class of 20 with the sample plan finds a 20-point gain 77.2% of the time with 24 questions per quiz, 67.7% with 16 and 48.2% with 8. The 8-question version is for demos.
 
 Small gains are usually missed and reported as "not proven". Full output: [`eval/results.json`](eval/results.json).
 
@@ -41,10 +45,12 @@ cd untaught
 npm ci
 npm run dev      # http://localhost:3000
 npm test
-npm run eval     # about 70 seconds
+npm run eval     # about 90 seconds
 ```
 
-No account, key or database is needed.
+The puzzle, simulator and method page need no account, key or database.
+
+Live classes need Postgres. Copy `.env.example` to `.env.local` and set `DATABASE_URL`. Tables are created on first use.
 
 ## Code map
 
@@ -52,6 +58,8 @@ No account, key or database is needed.
 |---|---|
 | `engine/` | Teaching orders, the test and verdict, student summaries, simulation. No dependencies. |
 | `eval/` | Measures false claims, detection and range accuracy |
+| `engine/questions.ts` | Question bank with exact marking |
+| `lib/server/`, `app/api/` | Live classes: storage, access checks, locking, marking |
 | `lib/` | Score files, report wording, demo classes |
 | `app/`, `components/` | The website. `Stage.tsx` draws the 3D boxes from engine output, and flat bars replace them where WebGL 2 is missing. |
 | `tests/` | Includes a slow, separately written version of the test that must agree with the fast one |
@@ -67,16 +75,29 @@ No account, key or database is needed.
 
 - It has not been tried with real students.
 - If learning one skill lifts another, the measured gap is smaller than the real effect.
-- The plan fingerprint and the count of redraws live in the browser, so a centre could reset them.
+- In the simulator, the plan and redraw count live in the browser. In live classes the server records them, but a centre could still start several classes and share only one.
+- Live classes offer one fixed set of eight Grade 7 maths skills.
 - The Vietnamese wording has not been checked by a native speaker.
 
 ## Security
 
-Scores are read in the browser and never sent to a server. Uploaded files are size-limited and checked cell by cell. The site sends a content security policy that blocks outside scripts, connections and framing.
+| Threat | What stops it |
+|---|---|
+| Teacher redraws until the order suits them | Every draw is logged with a fingerprint and time on a public page, and the order locks when quiz 1 opens |
+| Teacher stops early on a good result | The server withholds all scores until the last quiz closes |
+| Student finds answers in the page | Questions are built and marked on the server, and answers are never sent |
+| Students copy each other | Each student gets different numbers |
+| Someone opens another class or student | Random 192-bit keys, stored only as hashes and checked on every call |
+| Guessing codes or flooding | Per-address limits stored in the database |
+| Database injection | Every value is passed as a parameter |
+| Script injection | React escapes all text, and a content security policy blocks outside scripts, connections and framing |
+| Children's data kept too long | Nicknames only, teacher can delete a class, and old classes are removed after 60 days when a new one starts |
+
+Score files uploaded to the simulator are read in the browser and never sent to a server. No AI model is used.
 
 ## Credits
 
 Method: Baer, Wolf and Risley (1968) on multiple-baseline designs; Edgington, and Levin, Ferron and Gafurov (2014), on randomisation tests.
-Software: Next.js, React, Three.js, React Three Fiber, Drei and Motion (MIT). Fonts: Playwrite Việt Nam and Be Vietnam Pro (SIL Open Font License).
+Software: Next.js, React, Three.js, React Three Fiber, Drei, Motion, node-postgres and uqr (MIT). Fonts: Playwrite Việt Nam and Be Vietnam Pro (SIL Open Font License).
 
 Built for the Agora Edtech Sprint (HCM), 22 to 28 December 2026. No code existed before the event.

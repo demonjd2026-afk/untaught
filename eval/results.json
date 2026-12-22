@@ -195,5 +195,22 @@
       "beforeAfterClaims": 100,
       "beforeAfterGain": 41.1
     }
+  ],
+  "live": [
+    {
+      "itemsPerSkill": 1,
+      "falseClaims": 2.3,
+      "finds20": 48.2
+    },
+    {
+      "itemsPerSkill": 2,
+      "falseClaims": 2.1,
+      "finds20": 67.7
+    },
+    {
+      "itemsPerSkill": 3,
+      "falseClaims": 2.8,
+      "finds20": 77.2
+    }
   ]
 }

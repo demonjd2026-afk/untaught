@@ -44,8 +44,8 @@ export default function Home() {
           <Fluted rise={centres[1].rise[2]} />
           <div>
             <h2>A grade blurs what is behind it</h2>
-            <p className="lede">Plan a class, choose whether the lessons do anything, and try to fool the verdict.</p>
-            <Link href="/class" className="main">Run a class</Link>
+            <p className="lede">Run a real class on students’ phones, or simulate one and try to fool the verdict.</p>
+            <div className="acts"><Link href="/live" className="main">Start a live class</Link><Link href="/class" className="plain">Try to fool it</Link></div>
           </div>
         </div>
       </section>

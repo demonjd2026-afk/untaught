@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <Nav />
         <main id="main">{children}</main>
         <footer className="foot">
-          <p>All classes shown here are simulated. Scores you upload stay in your browser.</p>
+          <p>Live classes are stored for up to 60 days, or until the teacher deletes them. Uploaded score files stay in your browser.</p>
           <a href="https://github.com/demonjd2026-afk/untaught">Source code</a>
         </footer>
       </body>
