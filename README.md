@@ -71,6 +71,10 @@ Live classes need Postgres. Copy `.env.example` to `.env.local` and set `DATABAS
 - It never says the lessons caused one child's progress.
 - Reports are marked as drafts until a teacher approves them.
 
+## Business model
+
+Tutoring centres pay a monthly fee for each student: a proposed 12,000 ₫, with one group of up to 20 students free. The first buyers are good maths centres that want proof parents can check. Nothing can be bought yet. See `/pricing`.
+
 ## Known limits
 
 - It has not been tried with real students.

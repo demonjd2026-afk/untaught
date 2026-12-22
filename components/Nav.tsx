@@ -5,9 +5,10 @@ import { flipTheme } from "./theme";
 
 const PAGES = [
   ["/", "Puzzle"],
-  ["/live", "Live class"],
+  ["/live", "Live"],
   ["/class", "Simulator"],
   ["/method", "Method"],
+  ["/pricing", "Pricing"],
 ] as const;
 
 export function Nav() {
