@@ -104,7 +104,6 @@ const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "\u2212", "0", "/"];
 function Quiz({ code, token, view, items, t, lang, onSent }: { code: string; token: string; view: StudentView; items: QuizItem[]; t: Words; lang: Lang; onSent: () => Promise<void> }) {
   const draft = `untaught.draft.${code}.${view.quiz}`;
   const still = useReducedMotion();
-  const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<string[]>(() => {
     try {
       const old: unknown = JSON.parse(keep.get(draft) || "null");
@@ -114,6 +113,8 @@ function Quiz({ code, token, view, items, t, lang, onSent }: { code: string; tok
     }
     return items.map(() => "");
   });
+  // After a refresh, carry on from the question after the last one answered.
+  const [at, setAt] = useState(() => Math.min(answers.map(Boolean).lastIndexOf(true) + 1, items.length - 1));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const item = items[at];

@@ -5,7 +5,7 @@ import { needsOf, type Plan } from "@/engine/plan";
 import { rngFromSeed } from "@/engine/rng";
 import { describeStudent } from "@/engine/student";
 import { classAverage, gapByQuiz, judge, type Study } from "@/engine/verdict";
-import { explain, HEADLINE, range, STATE, summary, type Lang } from "@/lib/words";
+import { explain, HEADLINE, range, skillName, STATE, summary, type Lang } from "@/lib/words";
 import { GapChart } from "./GapChart";
 
 function useVerdict(study: Study, plan: Plan) {
@@ -81,7 +81,7 @@ export function ReportView({ study, plan, names, draws, simulated, approved, rec
           <tbody>
             {reports.map((r) => (
               <tr key={r.skill}>
-                <td>{plan.skills[r.skill].name}</td>
+                <td>{skillName(plan.skills[r.skill].name, lang)}</td>
                 <td>{share(r.before)}</td>
                 <td>{share(r.after)}</td>
                 <td className={r.state}>{STATE[lang][r.state]}</td>
@@ -96,7 +96,7 @@ export function ReportView({ study, plan, names, draws, simulated, approved, rec
           {draws > 1 && (vi ? ` Thứ tự dạy đã được rút ${draws} lần.` : ` The teaching order was drawn ${draws} times.`)}
           {simulated && (vi ? " Có dữ liệu mô phỏng." : " Includes simulated data.")}
         </p>
-        {recordUrl && <p className="quiet">{vi ? "Kiểm tra kế hoạch tại" : "Check the plan at"} <a href={`https://${recordUrl}`}>{recordUrl}</a></p>}
+        {recordUrl && <p className="quiet">{vi ? "Kiểm tra kế hoạch tại" : "Check the plan at"} <a href={`https://${recordUrl}${vi ? "?lang=vi" : ""}`}>{recordUrl}{vi && "?lang=vi"}</a></p>}
         <p className="sign">{by ? `${vi ? "Giáo viên duyệt" : "Approved by"} ${by}` : vi ? "Bản nháp, chưa được duyệt" : "Draft, not approved"}</p>
       </article>
       <div className="acts noprint">

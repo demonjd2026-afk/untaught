@@ -3,6 +3,19 @@ import { USEFUL_GAIN, type Verdict } from "@/engine/verdict";
 
 export type Lang = "en" | "vi";
 
+const SKILL_VI: Record<string, string> = {
+  "Adding negative numbers": "Cộng số âm",
+  "Adding fractions": "Cộng phân số",
+  "Fractions to percent": "Đổi phân số ra phần trăm",
+  "Area of a triangle": "Diện tích tam giác",
+  Powers: "Luỹ thừa",
+  "Order of operations": "Thứ tự thực hiện phép tính",
+  "One-step equations": "Phương trình một bước",
+  "Finding an average": "Tìm số trung bình cộng",
+};
+/** Skills a centre typed itself have no translation, so they stay as written. */
+export const skillName = (name: string, lang: Lang) => (lang === "vi" ? (SKILL_VI[name] ?? name) : name);
+
 const n = (x: number) => String(Math.round(Math.abs(x)));
 
 export const HEADLINE: Record<Lang, Record<Verdict["kind"], string>> = {
