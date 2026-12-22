@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { When } from "@/components/When";
 import { db, hasStorage } from "@/lib/server/db";
-import { recordView, Refusal } from "@/lib/server/live";
+import { addressOf } from "@/lib/server/http";
+import { limit, recordView, Refusal } from "@/lib/server/live";
 import type { RecordView } from "@/lib/live";
 
 export const metadata: Metadata = { title: "Plan record" };
@@ -13,7 +15,9 @@ export default async function Page({ params }: { params: Promise<{ code: string 
   let problem = "Live classes are not switched on for this site.";
   if (hasStorage()) {
     try {
-      r = await recordView(await db(), code);
+      const d = await db();
+      await limit(d, `record:${addressOf(await headers())}`, 120, 600);
+      r = await recordView(d, code);
     } catch (e) {
       if (!(e instanceof Refusal)) console.error("record failed", e instanceof Error ? e.message : "unknown");
       problem = e instanceof Refusal ? e.message : "The record could not be opened. Try again.";

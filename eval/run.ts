@@ -64,8 +64,21 @@ const live = [1, 2, 3].map((n) => ({
   falseClaims: run(`live, ${n} per skill, teaches nothing`, 2000, { teaching: 0 }, LINKED, n).worked,
   finds20: run(`live, ${n} per skill, 20 points`, 2000, { teaching: 20 }, LINKED, n).worked,
 }));
+/** What happens when children learn less neatly than the main simulation assumes. */
+const messy = [
+  { label: "As in the main test", world: {} },
+  { label: "A third of the learning leaks into untaught skills", world: { spill: 0.33 } },
+  { label: "Children lose 10% of what they learned with each later lesson", world: { fade: 0.1 } },
+  { label: "Half the lessons work twice as well and half do nothing", world: { patchy: true } },
+  { label: "One child in five misses each quiz", world: { absence: 0.2 } },
+  { label: "School teaches most of the same skills", world: { schoolChance: 0.8, schoolGain: 35 } },
+].map(({ label, world }) => ({
+  label,
+  falseClaims: run(`messy, ${label}, teaches nothing`, 2000, { ...world, teaching: 0 }, LINKED).worked,
+  finds20: run(`messy, ${label}, 20 points`, 2000, { ...world, teaching: 20 }, LINKED).worked,
+}));
 writeFileSync(
   new URL("./results.json", import.meta.url),
-  JSON.stringify({ simulated: true, nothing, power, live }, null, 2) + "\n",
+  JSON.stringify({ simulated: true, nothing, power, live, messy }, null, 2) + "\n",
 );
 console.log(`done in ${Math.round((Date.now() - start) / 1000)}s`);

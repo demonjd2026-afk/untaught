@@ -38,10 +38,23 @@ export default function Method() {
       </div>
       <p>Small gains in small classes are usually missed. The result is then “not proven”, which does not mean the teaching failed.</p>
 
+      <h2>What happens in messier classes</h2>
+      <p>The main simulation is tidy, so these runs break its assumptions one at a time. Each uses 2,000 classes of 20 for each figure.</p>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>Change</th><th>Wrongly says “worked”</th><th>Finds a 20-point gain</th></tr></thead>
+          <tbody>
+            {results.messy.map((m) => <tr key={m.label}><td>{m.label}</td><td>{m.falseClaims.toFixed(1)}%</td><td>{Math.round(m.finds20)}%</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>Mess makes real gains harder to find. It did not make false claims more common. Leaks, forgetting and patchy lessons can only matter when lessons teach something, so their first figure repeats the main test on new classes.</p>
+
       <h2>Where it stops</h2>
       <ul>
         <li>It refuses a plan before teaching starts if prerequisites leave fewer than 40 possible orders.</li>
         <li>It says “not proven” when luck could explain the gap.</li>
+        <li>In a live class it keeps every score back until the last quiz closes, so nobody can stop early on a good result.</li>
         <li>It never says the lessons caused one child’s progress. One child gives too little data.</li>
         <li>Every parent report is marked as a draft until a teacher approves it.</li>
       </ul>
@@ -54,7 +67,7 @@ export default function Method() {
       </ul>
 
       <h2>Where the method comes from</h2>
-      <p>Staggered starts come from the multiple-baseline design (Baer, Wolf and Risley, 1968). The test is a randomisation test, as developed for single-case studies by Edgington and by Levin, Ferron and Gafurov (2014). Untaught applies both to a tutoring class, with skills in place of patients.</p>
+      <p>None of the statistics is new. Staggered starts come from the multiple-baseline design (Baer, Wolf and Risley, 1968). The test is a randomisation test, as developed for single-case studies by Edgington and by Levin, Ferron and Gafurov (2014). Untaught applies both to a tutoring class, with skills in place of patients. The new part is the product: a check a parent can read, on a plan nobody can quietly change.</p>
     </article>
   );
 }

@@ -19,6 +19,12 @@ export interface World {
   /** Average starting level, 0-100. */
   start: number;
   absence: number;
+  /** Share of the lessons' effect that leaks into skills not taught yet, once all others are taught. */
+  spill?: number;
+  /** Share of what was learned that is lost with each later lesson. */
+  fade?: number;
+  /** Half the lessons do twice as much and half do nothing. */
+  patchy?: boolean;
 }
 
 export const TYPICAL: World = {
@@ -40,7 +46,7 @@ export function simulate(
   const pos = positionsOf(plan.order);
   const skills = pos.map(() => ({
     ease: 10 * normal(rng),
-    lift: world.teaching === 0 ? 0 : world.teaching + 4 * normal(rng),
+    lift: world.teaching === 0 ? 0 : world.patchy ? (rng() < 0.5 ? 2 * world.teaching : 0) : world.teaching + 4 * normal(rng),
     schoolWeek: rng() < world.schoolChance ? 1 + Math.floor(rng() * k) : Infinity,
   }));
   const scores = Array.from({ length: world.students }, () => {
@@ -54,7 +60,9 @@ export function simulate(
           s.ease +
           (world.growth * lessons) / k +
           (lessons >= s.schoolWeek ? world.schoolGain : 0) +
-          (pos[j] < lessons ? s.lift : 0);
+          (pos[j] < lessons
+            ? s.lift * (1 - (world.fade ?? 0)) ** (lessons - pos[j] - 1)
+            : ((world.spill ?? 0) * world.teaching * lessons) / (k - 1));
         const chance = Math.min(0.97, Math.max(0.03, level / 100));
         let right = 0;
         for (let q = 0; q < plan.itemsPerSkill; q++) if (rng() < chance) right++;

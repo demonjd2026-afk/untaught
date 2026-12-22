@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b34c4.svg)](LICENSE)
 ![Node 22+](https://img.shields.io/badge/node-22%2B-c26a00.svg)
 
-**Same grades. Did the teaching do it?**
+**Same grades. Did the teaching do it?** [Try the puzzle](https://untaught-pied.vercel.app)
 
 Parents pay for tutoring and get a report showing that grades went up. But children also improve at school and as they grow older, so rising grades do not show that the tutoring worked.
 
@@ -35,6 +35,18 @@ A live class of 20 with the sample plan finds a 20-point gain 77.2% of the time 
 
 Small gains are usually missed and reported as "not proven". Full output: [`eval/results.json`](eval/results.json).
 
+When the simulated classes were made messier, false claims stayed between 1.7% and 2.9%, but real gains got harder to find: 60% of 20-point gains when a third of the learning leaks into untaught skills, and 32% when school teaches most of the same skills. The [Method page](https://untaught-pied.vercel.app/method) has the full table.
+
+## What is new, and what is not
+
+The statistics are established: multiple-baseline designs date from 1968 and randomisation tests are older still. WhatWorked Teachers already helps schools run small trials that compare students with students.
+
+Untaught compares skills with skills inside one class, so no child is left out of the teaching. We searched for a product that gives tutoring centres and parents this check, and did not find one. That search was short and does not prove none exists.
+
+## Architecture
+
+![Architecture of Untaught](docs/architecture.png)
+
 ## Run it
 
 Needs Node 22 or later.
@@ -45,7 +57,7 @@ cd untaught
 npm ci
 npm run dev      # http://localhost:3000
 npm test
-npm run eval     # about 90 seconds
+npm run eval     # about 2 minutes
 ```
 
 The puzzle, simulator and method page need no account, key or database.

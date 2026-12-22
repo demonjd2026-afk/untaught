@@ -16,14 +16,15 @@ export async function body(req: Request): Promise<Record<string, unknown>> {
   throw new Refusal("The request could not be read.");
 }
 
+export const addressOf = (h: Pick<Headers, "get">) => (h.get("x-vercel-forwarded-for") ?? h.get("x-forwarded-for") ?? "local").split(",")[0].trim();
+
 /** Runs one API call: storage check, rate limit, then safe error text. */
 export async function handle(req: Request, rule: { name: string; max: number; seconds: number }, work: (d: Db) => Promise<unknown>): Promise<Response> {
   const headers = { "Cache-Control": "no-store" };
   try {
     if (!hasStorage()) throw new Refusal("Live classes are not switched on for this site.", 503);
     const d = await db();
-    const ip = (req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
-    await limit(d, `${rule.name}:${ip}`, rule.max, rule.seconds);
+    await limit(d, `${rule.name}:${addressOf(req.headers)}`, rule.max, rule.seconds);
     return Response.json((await work(d)) ?? { ok: true }, { headers });
   } catch (e) {
     if (e instanceof Refusal) return Response.json({ error: e.message }, { status: e.status, headers });

@@ -212,5 +212,37 @@
       "falseClaims": 2.8,
       "finds20": 77.2
     }
+  ],
+  "messy": [
+    {
+      "label": "As in the main test",
+      "falseClaims": 2.2,
+      "finds20": 74.7
+    },
+    {
+      "label": "A third of the learning leaks into untaught skills",
+      "falseClaims": 2.9,
+      "finds20": 60.1
+    },
+    {
+      "label": "Children lose 10% of what they learned with each later lesson",
+      "falseClaims": 1.7,
+      "finds20": 67.8
+    },
+    {
+      "label": "Half the lessons work twice as well and half do nothing",
+      "falseClaims": 2.3,
+      "finds20": 36.9
+    },
+    {
+      "label": "One child in five misses each quiz",
+      "falseClaims": 2,
+      "finds20": 73.2
+    },
+    {
+      "label": "School teaches most of the same skills",
+      "falseClaims": 1.9,
+      "finds20": 32
+    }
   ]
 }

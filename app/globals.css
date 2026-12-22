@@ -154,7 +154,7 @@ dt { color: var(--soft); } dd { font-weight: 600; text-align: right; }
 .versus { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 12px; border-block: 1px solid var(--line); }
 .versus div { padding: 20px 28px 20px 0; } .versus div + div { border-left: 1px solid var(--line); padding-left: 28px; }
 .versus b { display: block; font: 600 2.75rem/1.2 var(--text); letter-spacing: -.03em; } .versus span { color: var(--soft); }
-.scroll { overflow-x: auto; margin-bottom: 14px; } .scroll td, .scroll th { white-space: nowrap; }
+.scroll { overflow-x: auto; margin-bottom: 14px; } .scroll td, .scroll th { white-space: nowrap; } .scroll td:first-child { white-space: normal; min-width: 11em; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 24px var(--pad); border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
 
 /* Loader: three outlines where the boxes will land. */

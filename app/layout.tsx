@@ -8,6 +8,7 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://untaught-pied.vercel.app"),
   title: { default: "Untaught", template: "%s | Untaught" },
   description: "Shows parents whether tutoring worked, by comparing the skills a class has been taught with the ones it hasn't reached yet.",
 };
