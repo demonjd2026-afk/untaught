@@ -139,7 +139,7 @@ function Quiz({ code, token, view, items, t, lang, onSent }: { code: string; tok
 
   return (
     <form className="quizbox" onSubmit={(e) => { e.preventDefault(); if (value && !busy) void forward(); }}>
-      <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={at + 1}><i style={{ width: `${(100 * (at + 1)) / items.length}%` }} /></div>
+      <div className="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={at + 1}><i style={{ width: `${(100 * (at + 1)) / items.length}%` }} /></div>
       <p className="quiet">{at + 1} {t.of} {items.length}{at === 0 && `. ${t.note}`}</p>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={at} className="ask" initial={still ? false : { x: 36, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={still ? undefined : { x: -36, opacity: 0 }} transition={{ duration: 0.16 }}>

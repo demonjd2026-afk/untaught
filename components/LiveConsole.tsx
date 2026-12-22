@@ -133,7 +133,7 @@ export function LiveConsole({ code }: { code: string }) {
             {!real.length && <li className="none">No students yet</li>}
           </ul>
 
-          <details className="demo">
+          <details className="demo" open={real.length < 2}>
             <summary>Trying this alone?</summary>
             <p>Add simulated classmates and jump to the verdict. They are labelled as simulated everywhere.</p>
             <div className="acts">
