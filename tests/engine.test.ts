@@ -5,6 +5,7 @@ import { rngFromSeed } from "../engine/rng";
 import { beforeAfter, simulate, TYPICAL } from "../engine/simulate";
 import { chanceAbove, describeStudent } from "../engine/student";
 import { judge, type Study } from "../engine/verdict";
+import { summary } from "../lib/words";
 
 const free = (k: number) => Array.from({ length: k }, () => [] as number[]);
 
@@ -148,6 +149,15 @@ describe("one student", () => {
       scores: [[[4, 0, 0, 0, 2], [4, 4, 0, 2, 4]]],
     };
     expect(describeStudent(s, 0).map((r) => r.state)).toEqual(["already-knew", "learned", "not-yet", "unsure", "can-now"]);
+  });
+});
+
+describe("report wording", () => {
+  it("does not call a missing student unable", () => {
+    const s: Study = { order: [0, 1], lessonsBefore: [0, 2], itemsPerSkill: 3, scores: [[[0, 3], [null, null]]] };
+    const text = summary(describeStudent(s, 0), "Linh", "en");
+    expect(text).toMatch(/took no quiz after/);
+    expect(text).not.toMatch(/0 of 2/);
   });
 });
 

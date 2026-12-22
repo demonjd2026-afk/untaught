@@ -201,7 +201,7 @@ dt { color: var(--soft); } dd { font-weight: 600; text-align: right; }
 .track li { position: relative; padding: 6px 0; font-size: .9375rem; } .track li::before { content: ""; position: absolute; left: -26px; top: 12px; width: 12px; height: 12px; border-radius: 3px; background: var(--untaught); box-shadow: 0 0 0 4px var(--page); transition: background .5s; }
 .track .taught { fill: none; } .track .taught::before { background: var(--taught); } .track .quiz { font-weight: 600; } .track .quiz::before { border-radius: 50%; background: var(--page); border: 2px solid var(--soft); } .track .quiz.past::before { background: var(--soft); } .track .here { font-weight: 600; } .track .here::after { content: "now"; margin-left: 8px; padding: 1px 9px; border-radius: 99px; background: var(--pen); color: var(--on-pen); font-size: .8125rem; }
 .switch { display: flex; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 99px; background: var(--sheet); } .switch button { min-height: 40px; padding: 8px 18px; border: 0; border-radius: 99px; background: none; color: var(--ink); font: 500 1rem var(--text); cursor: pointer; } .switch [aria-pressed="true"] { background: var(--pen); color: var(--on-pen); }
-.work-head + .evidence, .work-head + section { margin-top: 32px; } .danger { color: var(--red); border-color: var(--red); }
+.work-head + .evidence, .work-head + section { margin-top: 32px; } .keynote { align-self: center; flex-basis: 100%; order: 9; } .danger { color: var(--red); border-color: var(--red); }
 .log { border-top: 1px solid var(--line); list-style: none; } .log li { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); margin: 0 !important; } .log time { color: var(--soft); font-variant-numeric: tabular-nums; } .log code { display: block; color: var(--soft); font-size: .8125rem; overflow-wrap: anywhere; } .log b { font-weight: 600; }
 .plainlist { list-style: decimal; padding-left: 1.4em; margin-bottom: 14px; }
 
@@ -225,6 +225,13 @@ dt { color: var(--soft); } dd { font-weight: 600; text-align: right; }
 .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .keys button { min-height: 50px; font: 500 1.4rem var(--text); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 16px; cursor: pointer; touch-action: manipulation; transition: transform .1s, background .15s; } .keys button:active { transform: scale(.95); background: var(--wash); }
 .quiz-acts { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; } .skipq { justify-self: center; min-height: 44px; border: 0; background: none; color: var(--soft); font: 500 1rem var(--text); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 
+select { appearance: none; padding-right: 38px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 6px 6px; background-position: right 20px center, right 14px center; background-repeat: no-repeat; }
+/* Phones: the whole question, keypad and Next button must fit without scrolling. */
+@media (max-width: 860px) and (max-height: 760px) {
+  .quiet-nav { display: none; } .room { padding: 8px 16px 12px; min-height: 100svh; } .room-top .plain { min-height: 36px; padding: 5px 14px; }
+  .quizbox { gap: 8px; margin-top: 8px; } .quizbox > .quiet { font-size: .875rem; line-height: 1.35; } .ask { min-height: 112px; gap: 2px; } .ask h1 { font-size: 1.55rem; line-height: 1.25; } .tri { width: 138px; }
+  .answerbox { min-height: 48px; padding: 4px; font-size: 1.6rem; border-radius: 14px; } .keys { gap: 6px; } .keys button { min-height: 44px; border-radius: 12px; font-size: 1.25rem; } .quiz-acts .main, .quiz-acts .plain { min-height: 44px; padding-block: 9px; } .skipq { min-height: 36px; }
+}
 @media (max-width: 860px) {
   .nav { height: auto; flex-wrap: wrap; gap: 0 12px; padding-top: 10px; } .nav nav { order: 3; width: 100%; margin: 2px -12px 0; } .nav nav { overflow-x: auto; } .nav nav a { padding: 8px 10px; font-size: .875rem; white-space: nowrap; }
   .flip { margin-left: auto; }

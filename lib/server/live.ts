@@ -52,7 +52,7 @@ async function find(q: Query, code: string, lock = false): Promise<ClassRow> {
 
 async function asTeacher(q: Query, code: string, key: string, lock = false): Promise<ClassRow> {
   const c = await find(q, code, lock);
-  if (!key || !matches(key, c.key_hash)) throw new Refusal("This browser did not start that class.", 403);
+  if (!key || !matches(key, c.key_hash)) throw new Refusal("This key does not open that class.", 403);
   return c;
 }
 
@@ -89,7 +89,7 @@ export async function teacherView(db: Db, code: string, key: string): Promise<Te
   const quizzes = c.plan.lessonsBefore.length;
   const { phase, quiz } = phaseOf(c.step, quizzes);
   const [{ n }] = await db.query("select count(*) as n from live_draws where code = $1", [code]);
-  const students = await db.query("select id, name, simulated from live_students where code = $1 order by joined_at, id", [code]);
+  const students = await db.query("select id, name, simulated from live_students where code = $1 order by joined_at, length(name), name", [code]);
   const papers = await db.query(
     "select p.student, p.quiz, p.scores from live_papers p join live_students s on s.id = p.student where s.code = $1",
     [code],

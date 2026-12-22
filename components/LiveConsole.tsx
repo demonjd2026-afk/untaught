@@ -18,7 +18,13 @@ export function LiveConsole({ code }: { code: string }) {
   const [tab, setTab] = useState<"verdict" | "reports">("verdict");
   const [sure, setSure] = useState(false);
   useEffect(() => {
-    setKey(keep.get(teacherKey(code)));
+    // A teacher link carries the key after the #, which browsers never send to a server.
+    const given = /^#key=([\w-]{20,64})$/.exec(location.hash)?.[1];
+    if (given) {
+      keep.set(teacherKey(code), given);
+      history.replaceState(null, "", location.pathname);
+    }
+    setKey(given ?? keep.get(teacherKey(code)));
     setHost(location.host);
   }, [code]);
   const { view, error, load } = useLive<TeacherView>(`/api/live/${code}`, key, 3000);
@@ -46,7 +52,7 @@ export function LiveConsole({ code }: { code: string }) {
     return (
       <div className="work">
         <h1>Class {code}</h1>
-        <p className="lede">{key === "" ? "This browser did not start that class. Open it on the device that did." : error}</p>
+        <p className="lede">{key === "" ? "This browser does not hold the key to that class. Open your teacher link, or use the device that started it." : error}</p>
         <div className="acts"><Link className="main" href={`/join/${code}`}>Join as a student</Link><Link className="plain" href="/live">Start a new class</Link></div>
       </div>
     );
@@ -81,6 +87,7 @@ export function LiveConsole({ code }: { code: string }) {
         {problem && <p className="error noprint" role="alert">{problem}</p>}
         <div className="acts noprint">
           <Link className="plain" href={`/record/${code}`}>See the public record</Link>
+          <TeacherLink code={code} token={key!} />
           <Delete sure={sure} setSure={setSure} busy={busy} remove={remove} />
         </div>
       </div>
@@ -147,8 +154,29 @@ export function LiveConsole({ code }: { code: string }) {
           })}
         </ol>
       </div>
-      <div className="acts"><Link className="plain" href={`/record/${code}`}>See the public record</Link><Delete sure={sure} setSure={setSure} busy={busy} remove={remove} /></div>
+      <div className="acts"><Link className="plain" href={`/record/${code}`}>See the public record</Link><TeacherLink code={code} token={key!} /><Delete sure={sure} setSure={setSure} busy={busy} remove={remove} /></div>
     </div>
+  );
+}
+
+/** The only way back in if this browser is cleared, so it is offered on every view. */
+function TeacherLink({ code, token }: { code: string; token: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "shown">("idle");
+  const link = typeof location === "undefined" ? "" : `${location.origin}/live/${code}#key=${token}`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setState("copied");
+    } catch {
+      setState("shown");
+    }
+  };
+  return (
+    <>
+      <button className="plain" onClick={() => void copy()}>{state === "copied" ? "Teacher link copied" : "Copy teacher link"}</button>
+      {state === "copied" && <p className="quiet keynote" role="status">Keep it private. Anyone with this link can run the class.</p>}
+      {state === "shown" && <label className="keynote">Copy this private link<input readOnly value={link} onFocus={(e) => e.target.select()} /></label>}
+    </>
   );
 }
 

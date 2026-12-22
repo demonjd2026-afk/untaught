@@ -39,6 +39,11 @@ export const STATE: Record<Lang, Record<SkillState, string>> = {
 export function summary(reports: SkillReport[], name: string, lang: Lang): string {
   const c = (...s: SkillState[]) => reports.filter((r) => s.includes(r.state)).length;
   const can = c("already-knew", "learned", "can-now");
+  // Silence is not failure: without answers after the lessons, nothing can be said.
+  if (reports.every((r) => r.after.asked === 0))
+    return lang === "vi"
+      ? `${name} chưa làm bài kiểm tra nào sau các bài học, nên chưa thể nói em làm được gì.`
+      : `${name} took no quiz after the lessons, so this report cannot say what ${name} can do now.`;
   if (lang === "vi")
     return `${name} hiện làm được ${can} trong ${reports.length} kỹ năng, trong đó ${c("learned")} kỹ năng học được sau bài học. Chưa làm được: ${c("not-yet")}. Chưa rõ: ${c("unsure")}.`;
   return `${name} can now do ${can} of ${reports.length} skills, ${c("learned")} of them learned since the lesson. Not yet: ${c("not-yet")}. Not clear yet: ${c("unsure")}.`;

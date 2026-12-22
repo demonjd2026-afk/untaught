@@ -50,7 +50,8 @@ interface ReportProps {
 }
 
 export function ReportView({ study, plan, names, draws, simulated, approved, recordUrl, onApprove, onWithdraw }: ReportProps) {
-  const [who, setWho] = useState(0);
+  // Open on the first student who has answers after a lesson.
+  const [who, setWho] = useState(() => Math.max(0, study.scores.findIndex((rounds) => rounds.slice(1).some((r) => r[0] !== null))));
   const [lang, setLang] = useState<Lang>("en");
   const [teacher, setTeacher] = useState("");
   const v = useVerdict(study, plan);
