@@ -1,14 +1,54 @@
-# Untaught
+<p align="center">
+  <a href="https://youtu.be/3WfFMGLrNxs"><img src="docs/thumbnail.jpg" alt="Watch the Untaught demo on YouTube: which one teaches nothing?" width="820"></a>
+</p>
 
-[![CI](https://github.com/demonjd2026-afk/untaught/actions/workflows/ci.yml/badge.svg)](https://github.com/demonjd2026-afk/untaught/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-5b34c4.svg)](LICENSE)
-![Node 22+](https://img.shields.io/badge/node-22%2B-c26a00.svg)
+<h1 align="center">Untaught</h1>
 
-**Same grades. Did the teaching do it?** [Try the puzzle](https://untaught-pied.vercel.app)
+<p align="center"><strong>Same grades. Did the teaching do it?</strong><br>
+Untaught shows parents whether tutoring worked, by comparing the skills a class has been taught
+with the skills it hasn't been taught yet.</p>
+
+<p align="center">
+  <a href="https://untaught-pied.vercel.app"><strong>Live app</strong></a> ·
+  <a href="https://youtu.be/3WfFMGLrNxs"><strong>Demo video</strong></a> ·
+  <a href="#try-it-in-a-minute"><strong>Try it</strong></a> ·
+  <a href="#how-it-works"><strong>How it works</strong></a> ·
+  <a href="#measured-results"><strong>Measured results</strong></a> ·
+  <a href="#architecture"><strong>Architecture</strong></a> ·
+  <a href="#security"><strong>Threat model</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/demonjd2026-afk/untaught/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/demonjd2026-afk/untaught/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://untaught-pied.vercel.app"><img alt="Live app on Vercel" src="https://img.shields.io/badge/live%20app-Vercel-000000?logo=vercel&logoColor=white"></a>
+  <a href="https://youtu.be/3WfFMGLrNxs"><img alt="Demo video on YouTube" src="https://img.shields.io/badge/demo%20video-YouTube-FF0000?logo=youtube&logoColor=white"></a>
+  <img alt="Node 22+" src="https://img.shields.io/badge/node-22%2B-brightgreen">
+  <img alt="36 tests" src="https://img.shields.io/badge/tests-36-2f9e44">
+  <a href="#measured-results"><img alt="False claims: 2.8% in simulated classes" src="https://img.shields.io/badge/false%20claims-2.8%25%20simulated-5b34c4"></a>
+  <img alt="No AI model in the verdict" src="https://img.shields.io/badge/AI%20in%20the%20verdict-none-6b7686">
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-f08c00"></a>
+</p>
+
+Built by [Jayanth Dolai](https://www.linkedin.com/in/jayanth-dolai-7b115213a/) for the **Agora Edtech Sprint (HCM)** on Devpost. All the code in this repository was written during the event.
+
+## The problem
 
 Parents pay for tutoring and get a report showing that grades went up. But children also improve at school and as they grow older, so rising grades do not show that the tutoring worked.
 
 Untaught compares the skills a class has been taught with the skills it has not reached yet. School and age lift both groups. If only the taught skills pull ahead, the lessons are the likely cause.
+
+## Demo video
+
+**[▶ Watch on YouTube](https://youtu.be/3WfFMGLrNxs)**: the three-centre puzzle, a live class on phones, a class whose lessons teach nothing, the parent report and the measured results. The students in it are scripted or simulated.
+
+## Try it in a minute
+
+1. [Open the puzzle](https://untaught-pied.vercel.app) and pick the centre you think teaches nothing.
+2. Go to [Live](https://untaught-pied.vercel.app/live) and press **Start a class**.
+3. Under "Trying this alone?", press **Lessons add nothing**. Simulated classmates fill in the class and the verdict appears.
+4. Press **Write the parent reports**, then open the public record linked in the report.
+
+No account is needed.
 
 ## How it works
 
