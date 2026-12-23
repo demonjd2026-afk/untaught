@@ -11,6 +11,7 @@ with the skills it hasn't been taught yet.</p>
 <p align="center">
   <a href="https://untaught-pied.vercel.app"><strong>Live app</strong></a> ·
   <a href="https://youtu.be/3WfFMGLrNxs"><strong>Demo video</strong></a> ·
+  <a href="docs/pitch-deck.pdf"><strong>Pitch deck</strong></a> ·
   <a href="#try-it-in-a-minute"><strong>Try it</strong></a> ·
   <a href="#how-it-works"><strong>How it works</strong></a> ·
   <a href="#measured-results"><strong>Measured results</strong></a> ·
